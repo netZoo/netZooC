@@ -1,3 +1,4 @@
-sphinx
+sphinx<5
 sphinx_rtd_theme
 releases
+recommonmark
