@@ -20,13 +20,13 @@
 # -- Project information -----------------------------------------------------
 
 project = u'netZooC'
-copyright = u'2019, netZoo'
+copyright = u'2019-2026, netZoo'
 author = u'netZoo'
 
 # The short X.Y version
-version = u''
+version = u'0.3'
 # The full version, including alpha/beta/rc tags
-release = u'0.2'
+release = u'0.3.1'
 
 
 # -- General configuration ---------------------------------------------------
@@ -38,12 +38,10 @@ release = u'0.2'
 # Add any Sphinx extension module names here, as strings. They can be
 # extensions coming with Sphinx (named 'sphinx.ext.*') or your custom
 # ones.
-extensions = ['releases', 'myst_parser']
+extensions = ['myst_parser']
 
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ['_templates']
-releases_github_path = "netZoo/netZooC"  # NOTE Change to "velocyto-team/velocyto.py" upon public release
-releases_unstable_prehistory = True
 
 # The suffix(es) of source filenames.
 # You can specify multiple suffix as a list of string:

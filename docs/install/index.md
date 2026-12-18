@@ -4,30 +4,29 @@ To install netZooC on your computer, please check the following requirements:
 
 ## Requirements
 
-- g++ compiler
+- A C compiler (`gcc`)
+- `make`
 
 ## Install
 
-- git clone https://github.com/netZoo/netZooC.git
+```bash
+git clone https://github.com/netZoo/netZooC.git
+cd netZooC/netZooC/panda   # or netZooC/netZooC/puma for PUMA
+make
+```
 
-- cd netZooC/zooAnimalFolder
-
-- make
-
-- Upon successful make, please run the program as detailed in the example section of the function description.
+Upon successful make, please run the program as detailed in the example section of the function description.
 
 ### PANDA
 
 Written by Kimberly Glass (kglass@jimmy.harvard.edu), available under GPL.  As academic code it is provided without warranty.  Please contact the author with any comments/questions/concerns.
 Last updated July, 2014.
 
-PANDA is written in c++ and can be compiled by:
+PANDA is written in C. Running `make` in `netZooC/panda` compiles it. To compile it by hand, use:
 
-`g++ PANDA_vc.c -o PANDA`
+`gcc PANDA_v2.c -O3 -o PANDA -lm`
 
-To improve runtime speed, it is also highly encouraged to include an optimazation flag:
-
-`g++ PANDA_v2.c -O3 -o PANDA`
+The `-O3` optimization flag is highly encouraged for runtime speed.
 
 Running the program without any parameters will return a usage function:
 
@@ -77,11 +76,17 @@ examples:
 
 Running these examples will produce a network file: ToyOutput_FinalNetwork.pairs
 
+The toy files are in `tests/ToyData`. From `netZooC/panda`, the first example is:
+
+```
+./PANDA -e ../../tests/ToyData/ToyExpressionData.txt -m ../../tests/ToyData/ToyMotifData.txt -o ToyOutput
+```
+
 #### DATA:
 
-Within the "YeastData" directory, the file "YeastNetwork_allTFxGene" contains the final z-score edge weights for the networks analyzed in "Passing Messages between Biological Networks to Refine Predicted Interactions."  This folder also contains the expression, motif and PPI data files used to generate the networks.  Please see the supplemental material of the publication for more information on this data.
+The `tests/ToyData` directory has some small 'toy' datafiles that can be used to quickly run/understand PANDA.
 
-The "ToyData" directory has some small 'toy' datafiles that can be used to quickly run/understand PANDA.
+The yeast data analyzed in "Passing Messages between Biological Networks to Refine Predicted Interactions" is not included in netZooC. Please see the supplemental material of the publication for this data.
 
 #### FILE FORMATS:
 
@@ -146,11 +151,11 @@ example usage: `./PANDA -e ToyExpressionData.txt -m ToyMotifData.txt -v 1 -o Toy
 
 ### PUMA
 
-PUMA, or **P**ANDA **U**sing **M**icroRNA **A**ssociations, is a regulatory network reconstruction algorithm that uses message passing to model gene regulatory interactions. PUMA can reconstruct gene regulatory networks using both transcription factors and microRNAs as regulators of mRNA expression levels. This Github repository contains both a MATLAB and a C++ version of PUMA.
+PUMA, or **P**ANDA **U**sing **M**icroRNA **A**ssociations, is a regulatory network reconstruction algorithm that uses message passing to model gene regulatory interactions. PUMA can reconstruct gene regulatory networks using both transcription factors and microRNAs as regulators of mRNA expression levels. This repository contains the C version of PUMA.
 
-The code can be compiled using:
+Running `make` in `netZooC/puma` compiles it. To compile it by hand, use:
 ```
-g++ PUMA.c -O3 -o PUMA
+gcc PUMA.c -O3 -o PUMA -lm
 ```
 
 To run PUMA with the assumption that all regulators can form complexes (estimate *responsibility* for all regulators, *eg* a gene regulatory prior with transcription factors only):
@@ -158,11 +163,20 @@ To run PUMA with the assumption that all regulators can form complexes (estimate
 ./PUMA -e ToyExpressionData.txt -m ToyMotifData.txt -o ToyOutput
 ```
 
-To tell PUMA to discriminate between regulators that can, and regulators that cannot cannot form complexes (for example a list of microRNAs in `miRlist.txt`), run:
+To tell PUMA to discriminate between regulators that can, and regulators that cannot form complexes (for example a list of microRNAs in `miRlist.txt`), run:
 ```
 ./PUMA -e ToyExpressionData.txt -m ToyMotifData.txt -u miRlist.txt -o ToyOutput
 ```
-The PUMA C++ code was based on the PANDA C++ version 2 sourceforge project: https://sourceforge.net/projects/panda-net/.
+
+Toy files for PUMA, including a list of miRNAs (`ToyMiRList.txt`), are in `tests/puma`.
+
+The PUMA C code was based on version 2 of the PANDA C code from the SourceForge project: https://sourceforge.net/projects/panda-net/.
+
+## Limits
+
+PANDA and PUMA reserve fixed-size arrays when they are compiled: at most 1000 regulators (for PUMA, transcription factors and miRNAs together), 20000 target genes and 500 expression conditions. The program prints these limits when it starts, and stops with a "TOO MANY ... DETECTED" message if an input file has more.
+
+To raise a limit, change `MAXTFS`, `MAXGENES` or `MAXCONDITIONS` at the top of `PANDA_v2.c` or `PUMA.c` and run `make` again. Larger values make the binary reserve more memory at startup: with `MAXTFS` set to 1500, PUMA crashed on macOS.
 
 ## Troubleshooting
 
