@@ -1386,6 +1386,7 @@ void useage()
 	printf ("%s\t-e (required) file of expression values (can alternately be a list of gene names)%s\n", BOLD, NORMAL);
 	printf ("%s\t-m (required) pair file of motif edges%s\n", BOLD, NORMAL);
 	printf ("%s\t-p (optional) pair file of PPI edges%s\n", BOLD, NORMAL);
+	printf ("%s\t-u (optional) file with a list of miRNAs, the regulators that cannot form complexes%s\n", BOLD, NORMAL);
 	printf ("%s\t-o (optional) tag for output files%s\n", BOLD, NORMAL);
 	printf ("%s\t-a (optional) value to be used for update variable, alpha (default=0.1)%s\n", BOLD, NORMAL);
 	printf ("%s Additional options (see README): %s\n", BOLD, NORMAL);

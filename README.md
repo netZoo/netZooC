@@ -4,7 +4,7 @@
 [![Documentation Status](https://readthedocs.org/projects/netzooc/badge/?version=latest)](https://netzooc.readthedocs.io/en/latest/?badge=latest)
 [![DOI](https://zenodo.org/badge/189261699.svg)](https://zenodo.org/badge/latestdoi/189261699)
  
-netZooC is tested on: (OS: Linux + Macos) X (Language: C++)
+netZooC is tested on: (OS: Linux + Macos) X (Language: C)
 
 ## Description
 netZooC is a C package of network methods.
