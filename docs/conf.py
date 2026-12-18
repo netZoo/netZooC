@@ -26,7 +26,7 @@ author = u'netZoo'
 # The short X.Y version
 version = u'0.3'
 # The full version, including alpha/beta/rc tags
-release = u'0.3.1'
+release = u'0.3.2'
 
 
 # -- General configuration ---------------------------------------------------
