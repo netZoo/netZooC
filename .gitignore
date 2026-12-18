@@ -3,3 +3,4 @@ netZooC/panda/PANDA
 .gcno
 .o
 netZooC/tests/panda/test-panda
+docs/_build/
