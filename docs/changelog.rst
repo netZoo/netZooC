@@ -2,7 +2,7 @@
 Changelog
 ==========
 
-0.3.2 (unreleased)
+0.3.2 (2026-12-18)
 ------------------
 
 - Fixed PUMA crashing on macOS and Linux. PUMA's regulator limits
@@ -11,6 +11,8 @@ Changelog
 - PANDA and PUMA are compiled with ``gcc`` and linked with ``-lm`` instead of
   ``g++``, since both are plain C. Compiling PUMA with ``g++`` could also make
   it crash on Linux.
+- PUMA's usage message (``./PUMA`` with no arguments) now lists the ``-u``
+  option, the file with the list of miRNAs.
 - Continuous integration moved from Travis CI to GitHub Actions. It builds and
   tests PANDA and PUMA on Ubuntu and macOS. The Travis configuration is
   removed.
