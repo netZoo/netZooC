@@ -103,6 +103,7 @@ Inputs:
         -e (required) file of expression values (can alternately be a list of gene names)
         -m (required) pair file of motif edges
         -p (optional) pair file of PPI edges
+        -u (optional) file with a list of miRNAs, the regulators that cannot form complexes
         -o (optional) tag for output files
         -a (optional) value to be used for update variable, alpha (default=0.1)
         Additional options (see README):
